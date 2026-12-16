@@ -1,0 +1,32 @@
+{
+  "name": "shopify-developer-handbook",
+  "version": "1.0.0",
+  "description": "Practical Shopify theme developer handbook: Online Store 2.0, Liquid, section and block schema, metafields and metaobjects, theme app extensions, Shopify CLI, performance, accessibility and copy-paste recipes.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs && node scripts/check-code.mjs && node --test",
+    "check": "node scripts/check.mjs",
+    "check:code": "node scripts/check-code.mjs"
+  },
+  "keywords": [
+    "shopify",
+    "shopify-theme",
+    "liquid",
+    "online-store-2.0",
+    "shopify-cli",
+    "metafields",
+    "theme-app-extensions",
+    "dawn"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://github.com/asimcreative/shopify-developer-handbook#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/shopify-developer-handbook.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
