@@ -2,11 +2,11 @@
 
 **A practical Shopify theme development guide for Online Store 2.0**: Liquid, section and block schema, JSON templates, metafields and metaobjects, theme app extensions, the Shopify CLI workflow, performance, accessibility and copy-paste recipes. Written for developers who build and maintain Shopify themes for real stores, with Dawn and Horizon conventions and examples for Pakistani stores (PKR prices, cash on delivery, WhatsApp ordering, Urdu and RTL).
 
+[![CI](https://github.com/asimcreative/shopify-developer-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-developer-handbook/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Shopify Online Store 2.0](https://img.shields.io/badge/Shopify-Online%20Store%202.0-7AB55C.svg?logo=shopify&logoColor=white)](https://shopify.dev/docs/storefronts/themes)
 [![Liquid](https://img.shields.io/badge/Liquid-templates-004c3f.svg)](https://shopify.dev/docs/api/liquid)
 [![Chapters: 11](https://img.shields.io/badge/chapters-11-success.svg)](#chapters)
-[![Checks: npm test](https://img.shields.io/badge/checks-npm%20test-brightgreen.svg)](#checks)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Every chapter ends with a checklist you can use in code review, and every JSON sample, Liquid snippet and section schema in this handbook is checked automatically: JSON must parse, Liquid tags must be balanced and schemas must follow Shopify's rules (see [Checks](#checks)).
