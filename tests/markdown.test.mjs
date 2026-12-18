@@ -51,3 +51,11 @@ test('codeBlocks returns language, code and opening line', () => {
     { lang: 'liquid', code: '{{ x }}', line: 7 },
   ]);
 });
+
+test('codeBlocks reads the language from an info string with more words', () => {
+  const md = '```liquid title="sections/x.liquid"\n{{ x }}\n```\n\ntext\n\n```json\n{}\n```';
+  assert.deepEqual(codeBlocks(md), [
+    { lang: 'liquid', code: '{{ x }}', line: 1 },
+    { lang: 'json', code: '{}', line: 7 },
+  ]);
+});
