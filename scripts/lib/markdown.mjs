@@ -92,12 +92,14 @@ export function codeBlocks(markdown) {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   let current = null;
   lines.forEach((line, i) => {
-    const marker = line.match(/^\s*(```+|~~~+)\s*([\w.+-]*)\s*$/);
     if (!current) {
-      if (marker) current = { fence: marker[1], lang: marker[2].toLowerCase(), line: i + 1, code: [] };
+      // The language is the first word of the info string; more words may follow ("```liquid title").
+      const open = line.match(/^\s*(```+|~~~+)\s*([^\s`]*)/);
+      if (open) current = { fence: open[1], lang: open[2].toLowerCase(), line: i + 1, code: [] };
       return;
     }
-    if (marker && marker[1][0] === current.fence[0] && marker[1].length >= current.fence.length && !marker[2]) {
+    const close = line.match(/^\s*(```+|~~~+)\s*$/);
+    if (close && close[1][0] === current.fence[0] && close[1].length >= current.fence.length) {
       blocks.push({ lang: current.lang, code: current.code.join('\n'), line: current.line });
       current = null;
       return;
