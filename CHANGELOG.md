@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- Common Recipes: the delivery city select had no empty first option, so orders from shoppers who did not touch it were saved with "Karachi", a city they never chose.
 - Theme App Extensions and Metafields chapters: the score of a rating metafield is `metafield.value.rating`, not `metafield.value.value`. The star rating block compared against a property that does not exist, so it showed five empty stars for every product.
 - `scripts/check-code.mjs` missed a code block whose opening fence had more than the language in its info string (for example ` ```liquid title="x" `): the block was skipped and the following text was read as code. The language is now the first word of the info string.
 
