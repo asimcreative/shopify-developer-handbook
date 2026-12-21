@@ -58,10 +58,10 @@ An app block is a Liquid file in `blocks/` whose schema sets `"target": "section
   {%- if rating != blank -%}
     <span class="sr-rating__stars" style="--sr-color: {{ block.settings.star_color }};" aria-hidden="true">
       {%- for i in (1..5) -%}
-        {%- if rating.value >= i -%}&#9733;{%- else -%}&#9734;{%- endif -%}
+        {%- if rating.rating >= i -%}&#9733;{%- else -%}&#9734;{%- endif -%}
       {%- endfor -%}
     </span>
-    <span class="visually-hidden">{{ 'rating.label' | t: value: rating.value, max: rating.scale_max }}</span>
+    <span class="visually-hidden">{{ 'rating.label' | t: value: rating.rating, max: rating.scale_max }}</span>
     {%- if block.settings.show_count -%}
       <span class="sr-rating__count">({{ product.metafields.reviews.rating_count.value | default: 0 }})</span>
     {%- endif -%}
@@ -89,6 +89,7 @@ Notes:
 - `"stylesheet"` and `"javascript"` name files in the extension's `assets/` folder. Shopify loads them only on pages where the block is used, and loads the script with `defer`.
 - `enabled_on` / `disabled_on` limit the templates where the block can be added, just like sections.
 - The block sees the page objects (`product` on product pages), global objects and its own `block.settings`. It does not see the variables of the section around it.
+- A rating metafield's `.value` is an object: the score is `rating.rating`, next to `rating.scale_min` and `rating.scale_max`. `rating.value` does not exist, so a comparison with it is never true and every star stays empty.
 - Product ratings stored in the standard `reviews.rating` metafield are also used by Shopify for search and structured data, so writing ratings there is good practice for review apps.
 
 ## App embed blocks
