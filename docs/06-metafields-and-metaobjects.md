@@ -83,7 +83,7 @@ Without `.value` you get the metafield object, which prints its value as text bu
 | Date / date and time | date | `{{ m.value \| date: '%d %b %Y' }}` |
 | Money | money object | `{{ m.value \| money }}` |
 | Dimension, weight, volume | measurement with `value` and `unit` | `{{ m.value.value }} {{ m.value.unit }}` |
-| Rating | rating with `value`, `scale_min`, `scale_max` | Stars and structured data |
+| Rating | rating with `rating`, `scale_min`, `scale_max` | `{{ m.value.rating }} / {{ m.value.scale_max }}` |
 | Color | color | `{{ m.value }}` or `{{ m.value \| color_to_rgb }}` |
 | URL | string | `href="{{ m.value }}"` |
 | File (image) | image | `{{ m.value \| image_url: width: 800 \| image_tag }}` |
