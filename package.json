@@ -1,6 +1,6 @@
 {
   "name": "shopify-developer-handbook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Practical Shopify theme developer handbook: Online Store 2.0, Liquid, section and block schema, metafields and metaobjects, theme app extensions, Shopify CLI, performance, accessibility and copy-paste recipes.",
   "private": true,
   "type": "module",
