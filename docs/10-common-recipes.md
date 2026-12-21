@@ -347,6 +347,7 @@ Order notes and cart attributes are saved on the order and shown to staff. Insid
 <div class="field">
   <label for="CartCity">{{ 'sections.cart.city' | t }}</label>
   <select id="CartCity" name="attributes[Delivery city]" form="cart">
+    <option value="">{{ 'sections.cart.city_choose' | t }}</option>
     {%- assign cities = 'Karachi,Lahore,Islamabad,Rawalpindi,Faisalabad,Multan,Peshawar,Quetta,Other' | split: ',' -%}
     {%- for city in cities -%}
       <option value="{{ city }}"{% if cart.attributes['Delivery city'] == city %} selected{% endif %}>{{ city }}</option>
@@ -354,6 +355,8 @@ Order notes and cart attributes are saved on the order and shown to staff. Insid
   </select>
 </div>
 ```
+
+Keep the empty first option (for example "Choose your city"). A `<select>` without one starts on its first entry, so every order from a shopper who skips the field would be saved with "Karachi".
 
 The address entered at checkout is still the source of truth for shipping; a cart attribute is useful for delivery promises and for staff who confirm COD orders by phone.
 
@@ -364,5 +367,6 @@ The address entered at checkout is still the source of truth for shipping; a car
 - [ ] Money thresholds in settings are converted to minor units before comparing.
 - [ ] Dates and anything time-sensitive are computed in JavaScript.
 - [ ] Metafield-driven blocks render nothing when the product has no value.
+- [ ] Optional selects start on an empty choice, so nothing is saved for shoppers who skip them.
 - [ ] Urgency messages use real inventory data.
 - [ ] Phone numbers are configured in settings, never hard-coded in the theme.
