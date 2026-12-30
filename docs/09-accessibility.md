@@ -33,19 +33,22 @@ An accessible theme works with a keyboard, a screen reader, zoom and high contra
 
 ```css
 .skip-to-content-link:focus {
-  position: fixed;
+  position: fixed !important;
   inset-block-start: 1rem;
   inset-inline-start: 1rem;
   z-index: 1000;
-  width: auto;
-  height: auto;
-  padding: 1rem 1.5rem;
-  clip: auto;
-  overflow: visible;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 1rem 1.5rem !important;
+  clip: auto !important;
+  overflow: visible !important;
   background: #ffffff;
   color: #121212;
 }
 ```
+
+The `!important` flags are needed: the link also has the `visually-hidden` class (see [Visually hidden text](#visually-hidden-text)), whose `!important` declarations would otherwise keep it hidden when it receives focus.
 
 ## Keyboard and focus
 
